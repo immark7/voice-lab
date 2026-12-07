@@ -95,7 +95,7 @@ voiceLab.addCase({
         "grade": "",
         "note": "not close"
       },
-      "notes": "Weights CC BY-NC: no commercial use."
+      "notes": "VietTTS by dangvansam (github.com/dangvansam/viet-tts); weights CC BY-NC: no commercial use."
     },
     {
       "file": "samples/zerotts-giahuy--preset--opus-5.5.mp3",
