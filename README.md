@@ -9,8 +9,8 @@ Online: https://immark7.github.io/voice-lab/ . Offline: open `review.html` in a 
 grades. Grades are kept in the browser until they are written into the case's `case.js` (JSON wrapped in `voiceLab.addCase(...)`, so the page works from disk).
 
 Samples sit in one tab per engine, the engine's own presets first and our variants after them. A case's reference shows
-as a card above the tabs, with a link to the original. A case may also name a `reference_audio` under `private/`: that folder is git-ignored, so a reference (someone else's audio) shows only on a
-local copy that has the file, never online.
+as a card above the tabs, with a link to the original. A case may name a `reference_audio`, played from the card for
+comparison only and never used to clone a voice. Anything that must stay off the web goes in the git-ignored `private/`.
 
 ## Layout
 
@@ -32,4 +32,4 @@ cases/<yymmdd>-<slug>/
 ## Adding a case
 
 Make `cases/<yymmdd>-<slug>/` with the files above and add it to `cases/index.js`. Name each audio file by engine,
-voice, approach and author; never add audio of a real person or of someone else's content.
+voice, approach and author; never add audio that imitates a real person's voice.

@@ -5,7 +5,8 @@ feel confiding, and that works for every future letter, not one script.
 
 **Reference:** a popular Vietnamese podcast-style TikTok voice (male, mid-low, brisk and flowing, short breaths):
 https://www.tiktok.com/@thanhkhonganthitcho/video/7707311903386668306 .
-Its audio and transcript are someone else's content and are not in this repo; only its measurements are:
+Its voice, separated from the music with Demucs, is `reference-voice-only.mp3`, here for side-by-side comparison
+only: all rights stay with its owner, and it is never used to clone or imitate the voice. Its measurements:
 pitch 149 Hz, range 11.8 st, motion 2.63, contrast 17.0 dB, about 4.5 syllables a second.
 
 **Text:** every sample reads the reference's first five sentences (141 syllables). Open item: voice the best samples

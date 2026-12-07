@@ -86,8 +86,7 @@ async function loadCase(id) {
     <p class="muted">${Object.entries(doc.metrics_help || {}).map(([k,v]) => `<b>${esc(k)}</b> ${esc(v)}`).join(" · ")}</p>`;
   draw();
 }
-// The reference is someone else's video: the page links to the original, and plays a voice-only copy only where one
-// exists in the git-ignored private/ folder of a local checkout (never in the repo, so never online).
+// The reference card: its measurements, a link to the original, and a play button when the case has reference_audio.
 function drawRef() {
   const ref = doc.reference, box = els("refcard");
   if (!ref) { box.innerHTML = ""; box.hidden = true; return; }
@@ -99,7 +98,7 @@ function drawRef() {
   if (doc.reference_audio) {
     const a = new Audio(doc.reference_audio);
     a.onloadedmetadata = () => {
-      els("refplay").innerHTML = `<button class="play">▶</button> <span class="muted">voice only, local copy</span>`;
+      els("refplay").innerHTML = `<button class="play">▶</button> <span class="muted">voice only, music removed</span>`;
       const b = els("refplay").querySelector("button");
       b.onclick = () => { play(doc.reference_audio, b, box); refBtn = b; };
     };

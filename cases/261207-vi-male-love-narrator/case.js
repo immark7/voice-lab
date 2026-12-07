@@ -613,5 +613,5 @@ voiceLab.addCase({
       ]
     }
   ],
-  "reference_audio": "private/261207-vi-male-love-narrator/reference-voice-only.mp3"
+  "reference_audio": "cases/261207-vi-male-love-narrator/reference-voice-only.mp3"
 });
