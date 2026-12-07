@@ -578,6 +578,46 @@ voiceLab.addCase({
         "note": ""
       },
       "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-grace--v3-falling-ends-best8--opus-5.5.mp3",
+      "voice": "grace",
+      "approach": "v3-falling-ends-best8",
+      "metrics": {
+        "pitch_hz": 161,
+        "range_st": 12.3,
+        "motion": 2.54,
+        "contrast_db": 17.8
+      },
+      "opus_grade": "B+",
+      "description": "Grace: Hải Đăng's timbre with a confiding prompt bred from his own takes (case 261208-grace-love-narrator). Best of 8 takes on the open, turn and close, best of 5 elsewhere, sentence ends scored to fall, pauses from punctuation; sped 5% to the reference's pace (pitch kept), loudness matched.",
+      "notes": "Two phrases misheard in every take ('kiên' as 'kênh', 'day dứt' as 'dây dứt': possibly Whisper's error); the fourth sentence still ends rising (+7.8 st).",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--v3-falling-ends-best8--opus-5.5.mp3",
+      "voice": "hai-dang",
+      "approach": "v3-falling-ends-best8",
+      "metrics": {
+        "pitch_hz": 161,
+        "range_st": 12.2,
+        "motion": 2.42,
+        "contrast_db": 17.2
+      },
+      "opus_grade": "B",
+      "description": "Fair control for Grace: Hải Đăng's own prompt with the same v3 recipe; sped 6% to the reference's pace (pitch kept), loudness matched.",
+      "notes": "",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
     }
   ],
   "tabs": [
