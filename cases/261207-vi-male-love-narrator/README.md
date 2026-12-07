@@ -27,8 +27,14 @@ again on a text of our own and retire the ones that read the reference's words.
 2. A strong compressor cuts the soft-to-loud contrast that carries emotion (17.5 → 14.7 dB).
 3. Keeping the liveliest of three takes per breath group is the one change that raised pitch motion toward the
    reference, and it needs no knowledge of the script.
-4. Free voices top out around a B; better needs a voice not yet tried (OpenAI, ElevenLabs, VieNeu v4 cloud).
+4. Free presets top out around a B. Cloning the reference with VieNeu v3 Turbo and the best-of-N recipe gave the voice
+   closest by ear; more audio for the clone (v2) did not help.
+
+## Outcome
+
+The owner picked `vieneu3 · ref-clone` (clone v1) for the love channel on 2026-12-07; atake reads with it as voice
+pack `love-host`, with Grace frozen as the alternative.
 
 ## Licences
 
-VietTTS weights are CC BY-NC (no commercial use). VieNeu v3 Turbo's model licence is unverified for commercial use.
+VietTTS weights are CC BY-NC (no commercial use). VieNeu v3 Turbo is Apache-2.0, commercial use of weights and generated audio allowed (its model card's FAQ).

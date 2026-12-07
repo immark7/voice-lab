@@ -590,7 +590,7 @@ voiceLab.addCase({
         "contrast_db": 17.8
       },
       "opus_grade": "B+",
-      "description": "Grace: Hải Đăng's timbre with a confiding prompt bred from his own takes (case 261208-grace-love-narrator). Best of 8 takes on the open, turn and close, best of 5 elsewhere, sentence ends scored to fall, pauses from punctuation; sped 5% to the reference's pace (pitch kept), loudness matched.",
+      "description": "Grace: Hải Đăng's timbre with a confiding prompt bred from his own takes (how: the love voice search spike in aweave; frozen as atake voice pack grace). Best of 8 takes on the open, turn and close, best of 5 elsewhere, sentence ends scored to fall, pauses from punctuation; sped 5% to the reference's pace (pitch kept), loudness matched.",
       "notes": "Two phrases misheard in every take ('kiên' as 'kênh', 'day dứt' as 'dây dứt': possibly Whisper's error); the fourth sentence still ends rising (+7.8 st).",
       "engine": "vieneu3",
       "author": "opus-5.5",
