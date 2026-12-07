@@ -9,7 +9,7 @@ voiceLab.addCase({
     "pitch_hz": 149,
     "range_st": 11.8,
     "motion": 2.63,
-    "contrast_db": 17.0,
+    "contrast_db": 17,
     "pace_syl_s": 4.48
   },
   "metrics_help": {
@@ -170,7 +170,7 @@ voiceLab.addCase({
         "pitch_hz": 139,
         "range_st": 11.6,
         "motion": 2.38,
-        "contrast_db": 16.0
+        "contrast_db": 16
       },
       "opus_grade": "C",
       "owner": {
@@ -248,7 +248,7 @@ voiceLab.addCase({
       "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
       "metrics": {
         "pitch_hz": 155,
-        "range_st": 10.0,
+        "range_st": 10,
         "motion": 2.13,
         "contrast_db": 16.3
       },
@@ -490,7 +490,7 @@ voiceLab.addCase({
         "pitch_hz": 153,
         "range_st": 11.6,
         "motion": 2.17,
-        "contrast_db": 15.0
+        "contrast_db": 15
       },
       "opus_grade": "C",
       "owner": {
@@ -652,6 +652,26 @@ voiceLab.addCase({
       "opus_grade": "B-",
       "description": "Trầm B: Hải Đăng 70% and Phạm Tuyên 30% speaker embeddings mixed. Grace's v3 recipe (bred confiding prompt, best of 8 on the open, turn and close, sentence ends scored to fall); sped to the reference's pace (pitch kept), loudness matched.",
       "notes": "On the full text it stayed at Hải Đăng's pitch; flatter than Grace.",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-ref-clone--clone-v3--opus-5.5.mp3",
+      "voice": "ref-clone",
+      "approach": "clone-v3",
+      "metrics": {
+        "pitch_hz": 155,
+        "range_st": 12.8,
+        "motion": 2.48,
+        "contrast_db": 14.4
+      },
+      "opus_grade": "B",
+      "description": "VieNeu v3 cloned from 8 s of the reference voice (a stock voice many channels use; 16 kHz, music removed with Demucs, taken outside the excerpt text). Grace v3 recipe; sped to the reference pace (pitch kept), loudness matched.",
+      "notes": "Not closer than Grace: the 16 kHz separated source and the 8 s prompt limit what VieNeu picks up.",
       "engine": "vieneu3",
       "author": "opus-5.5",
       "owner": {
