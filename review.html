@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voice-lab review</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --line:#e4e3de; --ref:#fff4e0; --accent:#2f6f4f; }
+  body { font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); margin:24px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:16px; margin:16px 0 4px; }
+  .muted { color:var(--muted); } p { max-width:900px; }
+  .toolbar { position:sticky; top:0; z-index:2; background:var(--bg); padding:8px 0; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  .toolbar button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .toolbar button.ghost { background:#fff; color:var(--accent); }
+  select, input[type=text] { font:inherit; padding:3px 4px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+  input[type=text] { width:200px; }
+  table { border-collapse:collapse; width:100%; margin-top:8px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:middle; }
+  th { font-size:12px; color:var(--muted); font-weight:600; cursor:pointer; white-space:nowrap; }
+  td.n { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  td.near { color:var(--accent); font-weight:600; }
+  tr.ref { background:var(--ref); } tr.playing { outline:2px solid var(--accent); }
+  .name { font-weight:600; } .desc { color:var(--muted); font-size:12px; max-width:380px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#eceae4; margin-right:4px; }
+  button.play { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.play.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .bar { width:120px; height:6px; background:var(--line); border-radius:3px; cursor:pointer; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); border-radius:3px; }
+</style>
+</head>
+<body>
+<h1>voice-lab review</h1>
+<div class="toolbar">
+  <label>Case <select id="case"></select></label>
+  <label>Author <select id="author"><option value="">all</option></select></label>
+  <button id="copy">Copy my review</button>
+  <button class="ghost" id="clear">Clear my grades</button>
+  <span class="muted" id="msg">Space plays or pauses. Click a column to sort.</span>
+</div>
+<div id="head"></div>
+<table id="t"></table>
+
+<script>
+const audio = new Audio();
+let doc, caseId, current = null, sortKey = null, sortDir = 1;
+const els = id => document.getElementById(id);
+const key = () => `voice-lab:${caseId}`;
+const mine = () => JSON.parse(localStorage.getItem(key()) || "{}");
+const saveMine = m => localStorage.setItem(key(), JSON.stringify(m));
+const TOL = { pitch_hz: 10, range_st: 0.5, motion: 0.2, contrast_db: 1 };
+const COLS = [["pitch_hz","Pitch Hz"],["range_st","Range st"],["motion","Motion"],["contrast_db","Contrast dB"]];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+
+async function loadCases() {
+  const cases = await (await fetch("cases/index.json")).json();
+  els("case").innerHTML = cases.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+  els("case").onchange = () => loadCase(els("case").value);
+  await loadCase(new URLSearchParams(location.search).get("case") || cases[0].id);
+}
+async function loadCase(id) {
+  caseId = id; els("case").value = id; audio.pause(); current = null;
+  doc = await (await fetch(`cases/${id}/samples.json`)).json();
+  const authors = [...new Set(doc.samples.map(s => s.author))];
+  els("author").innerHTML = `<option value="">all</option>` + authors.map(a => `<option>${esc(a)}</option>`).join("");
+  els("author").onchange = draw;
+  const r = doc.reference;
+  els("head").innerHTML = `<h2>${esc(doc.title)}</h2><p class="muted">${esc(doc.text)}${r ? ` Reference: ${COLS.map(([k,l]) => `${l} ${r[k]}`).join(" · ")}. Green = within reach of the reference.` : ""}</p>
+    <p class="muted">${Object.entries(doc.metrics_help || {}).map(([k,v]) => `<b>${esc(k)}</b> ${esc(v)}`).join(" · ")}</p>`;
+  draw();
+}
+function draw() {
+  const m = mine(), r = doc.reference || {}, who = els("author").value;
+  let rows = doc.samples.filter(s => !who || s.author === who);
+  if (sortKey) rows = [...rows].sort((a, b) => sortDir * ((a.metrics[sortKey] ?? 0) - (b.metrics[sortKey] ?? 0)));
+  const t = els("t");
+  t.innerHTML = `<tr><th></th><th>Sample</th><th>Progress</th>${COLS.map(([k,l]) => `<th data-k="${k}">${l}${sortKey===k ? (sortDir>0?" ▲":" ▼") : ""}</th>`).join("")}<th>Earlier note</th><th>Opus grade</th><th>Your grade</th><th>Your note</th></tr>`;
+  t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; draw(); });
+  for (const s of rows) {
+    const g = m[s.file] || {}, tr = document.createElement("tr");
+    tr.innerHTML = `<td><button class="play">▶</button></td>
+      <td><div class="name">${esc(s.engine)} · ${esc(s.voice)}</div><div><span class="tag">${esc(s.approach)}</span><span class="tag">${esc(s.author)}</span></div><div class="desc">${esc(s.description)}${s.notes ? " " + esc(s.notes) : ""}</div></td>
+      <td><div class="bar"><i></i></div></td>
+      ${COLS.map(([k]) => { const v = s.metrics?.[k]; return `<td class="n${r[k] != null && v != null && Math.abs(v - r[k]) <= TOL[k] ? " near" : ""}">${v ?? "—"}</td>`; }).join("")}
+      <td>${esc(s.owner?.note)}</td><td><b>${esc(s.opus_grade)}</b></td>
+      <td><select><option></option>${["A","B+","B","B-","C","D","F"].map(x => `<option${(g.grade ?? s.owner?.grade) === x ? " selected" : ""}>${x}</option>`).join("")}</select></td>
+      <td><input type="text" placeholder="what you hear" value="${esc(g.note)}"></td>`;
+    const btn = tr.querySelector("button.play"), bar = tr.querySelector(".bar");
+    btn.onclick = () => play(s.file, btn, tr);
+    bar.onclick = e => {
+      if (current !== s.file) play(s.file, btn, tr);
+      const x = (e.clientX - bar.getBoundingClientRect().left) / bar.offsetWidth;
+      const seek = () => { audio.currentTime = audio.duration * x; };
+      audio.duration ? seek() : audio.addEventListener("loadedmetadata", seek, { once: true });
+    };
+    tr.querySelector("select").onchange = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), grade: e.target.value }; saveMine(mm); };
+    tr.querySelector("input").oninput = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), note: e.target.value }; saveMine(mm); };
+    tr.dataset.file = s.file;
+    t.appendChild(tr);
+  }
+}
+function play(file, btn, tr) {
+  if (current === file) { audio.paused ? audio.play() : audio.pause(); return; }
+  audio.src = `cases/${caseId}/${file}`; current = file; audio.play();
+  document.querySelectorAll("tr.playing").forEach(x => x.classList.remove("playing")); tr.classList.add("playing");
+}
+const syncButtons = () => document.querySelectorAll("#t tr[data-file]").forEach(tr => {
+  const on = tr.dataset.file === current && !audio.paused, b = tr.querySelector("button.play");
+  b.classList.toggle("on", on); b.textContent = on ? "❚❚" : "▶";
+});
+["play","pause","ended"].forEach(e => audio.addEventListener(e, syncButtons));
+audio.addEventListener("timeupdate", () => {
+  const tr = [...document.querySelectorAll("#t tr[data-file]")].find(x => x.dataset.file === current);
+  if (tr && audio.duration) tr.querySelector(".bar i").style.width = `${100 * audio.currentTime / audio.duration}%`;
+});
+document.addEventListener("keydown", e => {
+  if (e.code === "Space" && current && !["INPUT","SELECT"].includes(document.activeElement.tagName)) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+});
+els("copy").onclick = async () => {
+  const m = mine(), lines = doc.samples.filter(s => m[s.file]?.grade || m[s.file]?.note)
+    .map(s => `${s.file.split("/").pop()}: ${m[s.file].grade || "-"}${m[s.file].note ? " — " + m[s.file].note : ""}`);
+  const text = lines.length ? `voice-lab review, case ${caseId}:\n${lines.join("\n")}` : "No grades yet";
+  try { await navigator.clipboard.writeText(text); els("msg").textContent = "Copied: paste it in chat."; } catch { prompt("Copy this:", text); }
+};
+els("clear").onclick = () => { if (confirm("Clear your grades and notes for this case?")) { localStorage.removeItem(key()); draw(); } };
+loadCases();
+</script>
+</body>
+</html>

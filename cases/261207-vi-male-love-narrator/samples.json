@@ -1,0 +1,580 @@
+{
+  "case": "261207-vi-male-love-narrator",
+  "title": "Vietnamese male narrator for love & family letters",
+  "text": "Every sample reads the same five sentences (141 syllables), taken from the reference video's opening. The text is not in this repo.",
+  "reference": {
+    "pitch_hz": 149,
+    "range_st": 11.8,
+    "motion": 2.63,
+    "contrast_db": 17.0,
+    "pace_syl_s": 4.48
+  },
+  "metrics_help": {
+    "pitch_hz": "median pitch",
+    "range_st": "pitch range p5-p95, semitones",
+    "motion": "how fast pitch moves, semitones per 100 ms",
+    "contrast_db": "soft-to-loud gap p10-p90; higher reads more emotional"
+  },
+  "samples": [
+    {
+      "file": "samples/edge-namminh--preset--opus-5.5.mp3",
+      "engine": "edge",
+      "voice": "namminh",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 140,
+        "range_st": 11.8,
+        "motion": 3.49,
+        "contrast_db": 14.6
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": "not close"
+      },
+      "notes": "Unofficial Microsoft Edge read-aloud endpoint."
+    },
+    {
+      "file": "samples/gemini3.1-algenib--director-prompt--opus-5.5.mp3",
+      "engine": "gemini3.1",
+      "voice": "algenib",
+      "approach": "director-prompt",
+      "author": "opus-5.5",
+      "description": "Gemini TTS with a director's-notes prompt asking for a warm, confiding narrator; sped to the reference's pace.",
+      "metrics": {
+        "pitch_hz": 104,
+        "range_st": 11.8,
+        "motion": 3.13,
+        "contrast_db": 14.8
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": "over the top"
+      },
+      "notes": "Free tier, about 10 requests a day per model."
+    },
+    {
+      "file": "samples/gemini3.8-charon--director-prompt--opus-5.5.mp3",
+      "engine": "gemini3.8",
+      "voice": "charon",
+      "approach": "director-prompt",
+      "author": "opus-5.5",
+      "description": "Gemini TTS with a director's-notes prompt asking for a warm, confiding narrator; sped to the reference's pace.",
+      "metrics": {
+        "pitch_hz": 92,
+        "range_st": 12.8,
+        "motion": 2.9,
+        "contrast_db": 14.7
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": "not close"
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/viettts-cdteam--preset--opus-5.5.mp3",
+      "engine": "viettts",
+      "voice": "cdteam",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 108,
+        "range_st": 12.4,
+        "motion": 2.31,
+        "contrast_db": 14.9
+      },
+      "opus_grade": "F",
+      "owner": {
+        "grade": "",
+        "note": "not close"
+      },
+      "notes": "Weights CC BY-NC: no commercial use."
+    },
+    {
+      "file": "samples/zerotts-giahuy--preset--opus-5.5.mp3",
+      "engine": "zerotts",
+      "voice": "giahuy",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 109,
+        "range_st": 15.3,
+        "motion": 3.52,
+        "contrast_db": 16.1
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": "flat"
+      },
+      "notes": "MIT, local CPU."
+    },
+    {
+      "file": "samples/zerotts-huuduc--preset--opus-5.5.mp3",
+      "engine": "zerotts",
+      "voice": "huuduc",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 103,
+        "range_st": 16.1,
+        "motion": 3.16,
+        "contrast_db": 16.3
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": "flat"
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/zerotts-quangminh--preset--opus-5.5.mp3",
+      "engine": "zerotts",
+      "voice": "quangminh",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 139,
+        "range_st": 12.5,
+        "motion": 2.33,
+        "contrast_db": 15.5
+      },
+      "opus_grade": "D+",
+      "owner": {
+        "grade": "",
+        "note": "flat"
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/zerotts-tiendat--preset--opus-5.5.mp3",
+      "engine": "zerotts",
+      "voice": "tiendat",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 139,
+        "range_st": 11.6,
+        "motion": 2.38,
+        "contrast_db": 16.0
+      },
+      "opus_grade": "C",
+      "owner": {
+        "grade": "",
+        "note": "closest timbre, not as good as the reference"
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-duc-tri--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "duc-tri",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 107,
+        "range_st": 15.5,
+        "motion": 3.51,
+        "contrast_db": 16.1
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 158,
+        "range_st": 11.6,
+        "motion": 2.38,
+        "contrast_db": 17.5
+      },
+      "opus_grade": "B-",
+      "owner": {
+        "grade": "",
+        "note": "quite close"
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-minh-duc--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "minh-duc",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 164,
+        "range_st": 13.5,
+        "motion": 3.74,
+        "contrast_db": 14.5
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-minh-triet--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "minh-triet",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 155,
+        "range_st": 10.0,
+        "motion": 2.13,
+        "contrast_db": 16.3
+      },
+      "opus_grade": "C-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-pham-tuyen--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "pham-tuyen",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 112,
+        "range_st": 13.8,
+        "motion": 2.77,
+        "contrast_db": 15.1
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-quang-son--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "quang-son",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 159,
+        "range_st": 14.1,
+        "motion": 3.01,
+        "contrast_db": 16.3
+      },
+      "opus_grade": "C-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-quoc-tuan--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "quoc-tuan",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 154,
+        "range_st": 13.7,
+        "motion": 3.47,
+        "contrast_db": 15.5
+      },
+      "opus_grade": "C-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-thai-son--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "thai-son",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 130,
+        "range_st": 11.6,
+        "motion": 3.39,
+        "contrast_db": 10.8
+      },
+      "opus_grade": "F",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-thanh-binh--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "thanh-binh",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 164,
+        "range_st": 14.6,
+        "motion": 2.78,
+        "contrast_db": 16.2
+      },
+      "opus_grade": "C-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-thien-minh--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "thien-minh",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 115,
+        "range_st": 14.8,
+        "motion": 3.76,
+        "contrast_db": 19.3
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-thien-tam-duc--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "thien-tam-duc",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 108,
+        "range_st": 13.2,
+        "motion": 3.98,
+        "contrast_db": 16.2
+      },
+      "opus_grade": "D",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-xuan-vinh--preset--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "xuan-vinh",
+      "approach": "preset",
+      "author": "opus-5.5",
+      "description": "Engine preset as is, sped to the reference's pace (pitch kept), loudness matched.",
+      "metrics": {
+        "pitch_hz": 109,
+        "range_st": 8.4,
+        "motion": 2.24,
+        "contrast_db": 15.4
+      },
+      "opus_grade": "F",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": "VieNeu-TTS v3 Turbo, local; model licence to verify before commercial use."
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--whole--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "whole",
+      "author": "opus-5.5",
+      "description": "The whole passage voiced in one call, no post-processing.",
+      "metrics": {
+        "pitch_hz": 162,
+        "range_st": 11.6,
+        "motion": 2.28,
+        "contrast_db": 17.5
+      },
+      "opus_grade": "B-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--phrased--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "phrased",
+      "author": "opus-5.5",
+      "description": "Each clause voiced on its own, joined with 0.18 s at commas and 0.42 s at full stops.",
+      "metrics": {
+        "pitch_hz": 163,
+        "range_st": 11.6,
+        "motion": 2.32,
+        "contrast_db": 17.5
+      },
+      "opus_grade": "B-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--phrased-podcast--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "phrased-podcast",
+      "author": "opus-5.5",
+      "description": "Phrased, then a studio chain: high-pass, +3 dB warmth at 160 Hz, presence at 3 kHz, 3:1 compressor, light room. The compressor cut contrast.",
+      "metrics": {
+        "pitch_hz": 161,
+        "range_st": 11.8,
+        "motion": 2.28,
+        "contrast_db": 14.7
+      },
+      "opus_grade": "C+",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--phrased-podcast-deeper--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "phrased-podcast-deeper",
+      "author": "opus-5.5",
+      "description": "Phrased-podcast lowered one semitone.",
+      "metrics": {
+        "pitch_hz": 153,
+        "range_st": 11.6,
+        "motion": 2.17,
+        "contrast_db": 15.0
+      },
+      "opus_grade": "C",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--takes-pauses-deep1st--fable-5.2.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "takes-pauses-deep1st",
+      "author": "fable-5.2",
+      "description": "Three takes per breath group, the liveliest kept; directed pauses; one semitone lower by resampling; close-mic chain. Resampling made it dull.",
+      "metrics": {
+        "pitch_hz": 147,
+        "range_st": 11.4,
+        "motion": 2.39,
+        "contrast_db": 17.8
+      },
+      "opus_grade": "C",
+      "owner": {
+        "grade": "",
+        "note": "sounds the same as before, dull"
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--takes-pauses--fable-5.2.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "takes-pauses",
+      "author": "fable-5.2",
+      "description": "Fable's recipe without the pitch drop (rerun by opus-5.5): three takes per breath group, the liveliest kept; pauses from punctuation.",
+      "metrics": {
+        "pitch_hz": 157,
+        "range_st": 11.6,
+        "motion": 2.5,
+        "contrast_db": 17.6
+      },
+      "opus_grade": "B",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--takes-pauses-slowopen-softclose--fable-5.2.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "takes-pauses-slowopen-softclose",
+      "author": "fable-5.2",
+      "description": "Takes-pauses, plus the opening and turn lines 6-7% slower and the closing line 2 dB softer.",
+      "metrics": {
+        "pitch_hz": 157,
+        "range_st": 11.6,
+        "motion": 2.44,
+        "contrast_db": 17.3
+      },
+      "opus_grade": "B-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--takes-pauses-slowopen-softclose-sigh--fable-5.2.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "takes-pauses-slowopen-softclose-sigh",
+      "author": "fable-5.2",
+      "description": "As above, plus a soft breath before the turn line.",
+      "metrics": {
+        "pitch_hz": 157,
+        "range_st": 11.5,
+        "motion": 2.43,
+        "contrast_db": 17.4
+      },
+      "opus_grade": "B-",
+      "owner": {
+        "grade": "",
+        "note": ""
+      },
+      "notes": ""
+    }
+  ]
+}
