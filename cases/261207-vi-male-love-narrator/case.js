@@ -618,6 +618,46 @@ voiceLab.addCase({
         "grade": "",
         "note": ""
       }
+    },
+    {
+      "file": "samples/vieneu3-tram-a--blend-haidang50-thaison50-v3--opus-5.5.mp3",
+      "voice": "tram-a",
+      "approach": "blend-haidang50-thaison50-v3",
+      "metrics": {
+        "pitch_hz": 153,
+        "range_st": 13.5,
+        "motion": 3.04,
+        "contrast_db": 14.4
+      },
+      "opus_grade": "B",
+      "description": "Trầm A: a new timbre, Hải Đăng's and Thái Sơn's speaker embeddings mixed half and half (no real person's voice), aiming at the reference's lower pitch. Grace's v3 recipe (bred confiding prompt, best of 8 on the open, turn and close, sentence ends scored to fall); sped to the reference's pace (pitch kept), loudness matched.",
+      "notes": "Pitch closest to the reference; reads slowly, so it needed 15% speed-up; the fourth sentence ends rising (+3.5 st).",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-tram-b--blend-haidang70-phamtuyen30-v3--opus-5.5.mp3",
+      "voice": "tram-b",
+      "approach": "blend-haidang70-phamtuyen30-v3",
+      "metrics": {
+        "pitch_hz": 162,
+        "range_st": 13.3,
+        "motion": 2.38,
+        "contrast_db": 16.5
+      },
+      "opus_grade": "B-",
+      "description": "Trầm B: Hải Đăng 70% and Phạm Tuyên 30% speaker embeddings mixed. Grace's v3 recipe (bred confiding prompt, best of 8 on the open, turn and close, sentence ends scored to fall); sped to the reference's pace (pitch kept), loudness matched.",
+      "notes": "On the full text it stayed at Hải Đăng's pitch; flatter than Grace.",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
     }
   ],
   "tabs": [
