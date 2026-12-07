@@ -136,7 +136,7 @@ function draw() {
       <td><div class="bar"><i></i></div></td>
       ${COLS.map(([k]) => { const v = s.metrics?.[k]; return `<td class="n${r[k] != null && v != null && Math.abs(v - r[k]) <= TOL[k] ? " near" : ""}">${v ?? "—"}</td>`; }).join("")}
       <td>${esc(s.owner?.note)}</td><td><b>${esc(s.opus_grade)}</b></td>
-      <td><select><option></option>${["A","B+","B","B-","C","D","F"].map(x => `<option${(g.grade ?? s.owner?.grade) === x ? " selected" : ""}>${x}</option>`).join("")}</select></td>
+      <td><select><option></option>${["A+","A","A-","B+","B","B-","C","D","F"].map(x => `<option${(g.grade ?? s.owner?.grade) === x ? " selected" : ""}>${x}</option>`).join("")}</select></td>
       <td><input type="text" placeholder="what you hear" value="${esc(g.note)}"></td>`;
     const btn = tr.querySelector("button.play"), bar = tr.querySelector(".bar");
     btn.onclick = () => play(s.file, btn, tr);
