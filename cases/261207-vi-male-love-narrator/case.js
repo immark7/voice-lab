@@ -678,6 +678,46 @@ voiceLab.addCase({
         "grade": "",
         "note": ""
       }
+    },
+    {
+      "file": "samples/vieneu3-ref-clone2--clone-v2-44k-fullemb-win37--opus-5.5.mp3",
+      "voice": "ref-clone2",
+      "approach": "clone-v2-44k-fullemb-win37",
+      "metrics": {
+        "pitch_hz": 162,
+        "range_st": 13.7,
+        "motion": 2.36,
+        "contrast_db": 15.9
+      },
+      "opus_grade": "B",
+      "description": "Clone v2 of the reference voice: vocals separated from the 44.1 kHz source (v1 used a 16 kHz copy), timbre (speaker_emb) from all 179 s of clean speech after the excerpt (v1: 8 s), style prompt from the 37-45 s window, picked from 35 windows by test renders. Grace v3 recipe; sped to the reference pace (pitch kept), loudness matched.",
+      "notes": "Contrast up from v1 (15.9 vs 14.4) but pitch higher and motion lower; \"kiên nhẫn và chín chắn\" still ends rising.",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-ref-clone2--clone-v2-44k-fullemb-win102--opus-5.5.mp3",
+      "voice": "ref-clone2",
+      "approach": "clone-v2-44k-fullemb-win102",
+      "metrics": {
+        "pitch_hz": 165,
+        "range_st": 12.9,
+        "motion": 2.45,
+        "contrast_db": 14.6
+      },
+      "opus_grade": "B",
+      "description": "Clone v2 of the reference voice: vocals separated from the 44.1 kHz source (v1 used a 16 kHz copy), timbre (speaker_emb) from all 179 s of clean speech after the excerpt (v1: 8 s), style prompt from the 102-110 s window, picked from 35 windows by test renders. Grace v3 recipe; sped to the reference pace (pitch kept), loudness matched.",
+      "notes": "Range closest of the clones; contrast like v1; \"day dứt\" heard as \"dây dứt\".",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
     }
   ],
   "tabs": [
