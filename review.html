@@ -22,6 +22,9 @@
   tr.ref { background:var(--ref); } tr.playing { outline:2px solid var(--accent); }
   .name { font-weight:600; } .desc { color:var(--muted); font-size:12px; max-width:380px; }
   .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#eceae4; margin-right:4px; }
+  .tabs { display:flex; gap:4px; margin-top:12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .tabs button { font:inherit; padding:6px 14px; border:1px solid var(--line); border-bottom:none; border-radius:6px 6px 0 0; background:#f1f0eb; cursor:pointer; }
+  .tabs button.on { background:#fff; font-weight:600; color:var(--accent); }
   button.play { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer; }
   button.play.on { background:var(--accent); color:#fff; border-color:var(--accent); }
   .bar { width:120px; height:6px; background:var(--line); border-radius:3px; cursor:pointer; }
@@ -38,11 +41,12 @@
   <span class="muted" id="msg">Space plays or pauses. Click a column to sort.</span>
 </div>
 <div id="head"></div>
+<div id="tabs" class="tabs"></div>
 <table id="t"></table>
 
 <script>
 const audio = new Audio();
-let doc, caseId, current = null, sortKey = null, sortDir = 1;
+let doc, caseId, tab = 0, refOk = false, current = null, sortKey = null, sortDir = 1;
 const els = id => document.getElementById(id);
 const key = () => `voice-lab:${caseId}`;
 const mine = () => JSON.parse(localStorage.getItem(key()) || "{}");
@@ -71,27 +75,47 @@ async function loadCase(id) {
   const authors = [...new Set(doc.samples.map(s => s.author))];
   els("author").innerHTML = `<option value="">all</option>` + authors.map(a => `<option>${esc(a)}</option>`).join("");
   els("author").onchange = draw;
+  tab = 0; drawTabs();
+  // The reference is someone else's audio: it is never in the repo, only in the git-ignored private/ folder of a
+  // local copy, so its row shows offline on the owner's machine and stays hidden online.
+  refOk = false;
+  if (doc.reference_audio) {
+    const a = new Audio(doc.reference_audio);
+    a.onloadedmetadata = () => { refOk = true; draw(); };
+  }
   const r = doc.reference;
   els("head").innerHTML = `<h2>${esc(doc.title)}</h2><p class="muted">${esc(doc.text)}${r ? ` Reference: ${COLS.map(([k,l]) => `${l} ${r[k]}`).join(" · ")}. Green = within reach of the reference.` : ""}</p>
     <p class="muted">${Object.entries(doc.metrics_help || {}).map(([k,v]) => `<b>${esc(k)}</b> ${esc(v)}`).join(" · ")}</p>`;
   draw();
 }
+function tabs() { return [...(doc.tabs || []), { title: "All", engines: null }]; }
+function drawTabs() {
+  els("tabs").innerHTML = tabs().map((t, i) => {
+    const n = doc.samples.filter(s => !t.engines || t.engines.includes(s.engine)).length;
+    return `<button class="${i === tab ? "on" : ""}" data-i="${i}">${esc(t.title)} (${n})</button>`;
+  }).join("");
+  els("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = +b.dataset.i; drawTabs(); draw(); });
+}
 function draw() {
-  const m = mine(), r = doc.reference || {}, who = els("author").value;
-  let rows = doc.samples.filter(s => !who || s.author === who);
+  const m = mine(), r = doc.reference || {}, who = els("author").value, tb = tabs()[tab];
+  // Within a tab: the engine's own presets first, then our variants, each in the order they were made.
+  let rows = doc.samples.filter(s => (!who || s.author === who) && (!tb.engines || tb.engines.includes(s.engine)))
+    .map((s, i) => [s, i]).sort((a, b) => (a[0].approach !== "preset") - (b[0].approach !== "preset") || a[1] - b[1]).map(x => x[0]);
   if (sortKey) rows = [...rows].sort((a, b) => sortDir * ((a.metrics[sortKey] ?? 0) - (b.metrics[sortKey] ?? 0)));
+  if (refOk) rows = [{ file: doc.reference_audio, ref: true, engine: "Reference", voice: "voice only (local copy, not in the repo)", approach: "reference", author: "", description: "Music removed. For comparison only.", metrics: r, owner: {} }, ...rows];
   const t = els("t");
   t.innerHTML = `<tr><th></th><th>Sample</th><th>Progress</th>${COLS.map(([k,l]) => `<th data-k="${k}">${l}${sortKey===k ? (sortDir>0?" ▲":" ▼") : ""}</th>`).join("")}<th>Earlier note</th><th>Opus grade</th><th>Your grade</th><th>Your note</th></tr>`;
   t.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { sortDir = sortKey === th.dataset.k ? -sortDir : 1; sortKey = th.dataset.k; draw(); });
   for (const s of rows) {
     const g = m[s.file] || {}, tr = document.createElement("tr");
+    if (s.ref) tr.className = "ref";
     tr.innerHTML = `<td><button class="play">▶</button></td>
       <td><div class="name">${esc(s.engine)} · ${esc(s.voice)}</div><div><span class="tag">${esc(s.approach)}</span><span class="tag">${esc(s.author)}</span></div><div class="desc">${esc(s.description)}${s.notes ? " " + esc(s.notes) : ""}</div></td>
       <td><div class="bar"><i></i></div></td>
       ${COLS.map(([k]) => { const v = s.metrics?.[k]; return `<td class="n${r[k] != null && v != null && Math.abs(v - r[k]) <= TOL[k] ? " near" : ""}">${v ?? "—"}</td>`; }).join("")}
       <td>${esc(s.owner?.note)}</td><td><b>${esc(s.opus_grade)}</b></td>
-      <td><select><option></option>${["A","B+","B","B-","C","D","F"].map(x => `<option${(g.grade ?? s.owner?.grade) === x ? " selected" : ""}>${x}</option>`).join("")}</select></td>
-      <td><input type="text" placeholder="what you hear" value="${esc(g.note)}"></td>`;
+      <td>${s.ref ? "" : `<select><option></option>${["A","B+","B","B-","C","D","F"].map(x => `<option${(g.grade ?? s.owner?.grade) === x ? " selected" : ""}>${x}</option>`).join("")}</select>`}</td>
+      <td>${s.ref ? "" : `<input type="text" placeholder="what you hear" value="${esc(g.note)}">`}</td>`;
     const btn = tr.querySelector("button.play"), bar = tr.querySelector(".bar");
     btn.onclick = () => play(s.file, btn, tr);
     bar.onclick = e => {
@@ -100,15 +124,15 @@ function draw() {
       const seek = () => { audio.currentTime = audio.duration * x; };
       audio.duration ? seek() : audio.addEventListener("loadedmetadata", seek, { once: true });
     };
-    tr.querySelector("select").onchange = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), grade: e.target.value }; saveMine(mm); };
-    tr.querySelector("input").oninput = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), note: e.target.value }; saveMine(mm); };
+    if (!s.ref) tr.querySelector("select").onchange = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), grade: e.target.value }; saveMine(mm); };
+    if (!s.ref) tr.querySelector("input").oninput = e => { const mm = mine(); mm[s.file] = { ...(mm[s.file] || {}), note: e.target.value }; saveMine(mm); };
     tr.dataset.file = s.file;
     t.appendChild(tr);
   }
 }
 function play(file, btn, tr) {
   if (current === file) { audio.paused ? audio.play() : audio.pause(); return; }
-  audio.src = `cases/${caseId}/${file}`; current = file; audio.play();
+  audio.src = file === doc.reference_audio ? file : `cases/${caseId}/${file}`; current = file; audio.play();
   document.querySelectorAll("tr.playing").forEach(x => x.classList.remove("playing")); tr.classList.add("playing");
 }
 const syncButtons = () => document.querySelectorAll("#t tr[data-file]").forEach(tr => {

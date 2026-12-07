@@ -8,6 +8,10 @@ sounds, and how it was graded. Audio and notes only; the code that made each sam
 Online: https://immark7.github.io/voice-lab/ . Offline: open `review.html` in a browser (double-click it; no server needed). Pick a case, press ▶, grade, and press **Copy my review** to share the
 grades. Grades are kept in the browser until they are written into the case's `case.js` (JSON wrapped in `voiceLab.addCase(...)`, so the page works from disk).
 
+Samples sit in one tab per engine, the engine's own presets first and our variants after them. A case may name a
+`reference_audio` under `private/`: that folder is git-ignored, so a reference (someone else's audio) shows only on a
+local copy that has the file, never online.
+
 ## Layout
 
 ```

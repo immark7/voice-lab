@@ -577,5 +577,39 @@ voiceLab.addCase({
       },
       "notes": ""
     }
-  ]
+  ],
+  "tabs": [
+    {
+      "title": "VieNeu v3",
+      "engines": [
+        "vieneu3"
+      ]
+    },
+    {
+      "title": "ZeroTTS",
+      "engines": [
+        "zerotts"
+      ]
+    },
+    {
+      "title": "Gemini",
+      "engines": [
+        "gemini3.1",
+        "gemini3.8"
+      ]
+    },
+    {
+      "title": "edge-tts",
+      "engines": [
+        "edge"
+      ]
+    },
+    {
+      "title": "VietTTS",
+      "engines": [
+        "viettts"
+      ]
+    }
+  ],
+  "reference_audio": "private/261207-vi-male-love-narrator/reference-voice-only.mp3"
 });
