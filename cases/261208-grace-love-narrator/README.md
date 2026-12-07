@@ -33,8 +33,12 @@ clip whose reading style the model follows). Hải Đăng's shipped prompt reads
    But with the v2 recipe (text written for the ear, best of 5) the preset's own prompt reached the same numbers
    (2.58 against 2.60): **on paper, the gain comes from the recipe, not from the bred prompt.** The owner's ear decides
    whether the prompt changes the feeling.
-5. A rising close (end slope +4 to +7 semitones) makes a letter sound unfinished; the sigh version happened to land
-   flat. The take scorer should reward a falling close on the last line.
+5. A rising close (end slope +4 to +7 semitones) makes a letter sound unfinished. v3 scores every sentence end to fall
+   (the close most) and takes the best of 8 on the open, turn and close lines: no end rises any more, and contrast
+   rose to 19.1 dB.
+6. A phrase of two or three syllables alone between commas is where the voice slurs ("Mẹ kể," → "Mẹ kì" in every
+   take), and a tone can flip in context ("tối" → "tôi"). Fix the text, not the takes: join the phrase to its
+   neighbour, or pick another word. v3 is the first letter with every breath group heard clean.
 3. The comforting line (g2b) bred a lower, flatter reading (155 Hz, motion 2.41): the prompt's mood carries over.
 4. Short comma phrases are where the voice slurs; writing them into longer phrases fixes it better than more takes.
 

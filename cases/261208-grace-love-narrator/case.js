@@ -2,7 +2,7 @@
 voiceLab.addCase({
   "case": "261208-grace-love-narrator",
   "title": "Grace: confiding male narrator bred from Hải Đăng",
-  "text": "Every sample reads our own letter 'Lá thư cho bố' (99 syllables): letter.txt for round 1, letter-ear.txt (the same letter written for the ear) for v2.",
+  "text": "Every sample reads our own letter 'Lá thư cho bố' (99 syllables): letter.txt for round 1, letter-ear.txt (the same letter written for the ear) for v2. v3 reads letter-ear-v3.txt, where 'Mẹ kể tối hôm đó,' became 'Mẹ kể đêm ấy,' because 'tối' was heard as 'tôi' in every take.",
   "reference": {
     "label": "Grace target (the persona in numbers; no audio, no outside voice)",
     "range_st": 11.5,
@@ -19,6 +19,69 @@ voiceLab.addCase({
   },
   "tabs": [],
   "samples": [
+    {
+      "file": "samples/vieneu3-grace-g2a--v3-falling-ends-best8--opus-5.5.mp3",
+      "voice": "grace-g2a",
+      "approach": "v3-falling-ends-best8",
+      "metrics": {
+        "pitch_hz": 157,
+        "range_st": 11.7,
+        "motion": 2.43,
+        "contrast_db": 19.1,
+        "pace_syl_s": 3.63
+      },
+      "opus_grade": "A-",
+      "description": "Grace v3 on letter-ear-v3.txt: every sentence end scored to fall (the close most), best of 8 takes for the open, the turn and the close and best of 5 for the rest, pauses 25% shorter, soft breath before 'Thế nhưng'.",
+      "notes": "Every breath group heard clean by Whisper; no sentence end rises (the close settles at -0.8 st); contrast 19.1 dB, the highest here. Opus's pick.",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-grace-g2a--v3-falling-ends-best8-pad--opus-5.5.mp3",
+      "voice": "grace-g2a",
+      "approach": "v3-falling-ends-best8-pad",
+      "metrics": {
+        "pitch_hz": 157,
+        "range_st": 11.7,
+        "motion": 2.43,
+        "contrast_db": 19.1,
+        "pace_syl_s": 3.63
+      },
+      "opus_grade": "A-",
+      "description": "The same takes as Grace v3 over a soft synthetic pad 17 dB under the voice: close to how the channel posts it.",
+      "notes": "Metrics are of the dry voice.",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
+    {
+      "file": "samples/vieneu3-hai-dang--v3-falling-ends-best8--opus-5.5.mp3",
+      "voice": "hai-dang",
+      "approach": "v3-falling-ends-best8",
+      "metrics": {
+        "pitch_hz": 163,
+        "range_st": 11.9,
+        "motion": 2.47,
+        "contrast_db": 18.4,
+        "pace_syl_s": 3.63
+      },
+      "opus_grade": "B+",
+      "description": "Fair control: Hải Đăng's own prompt with the same v3 recipe, on letter-ear.txt.",
+      "notes": "'bố' heard as 'bộ' and 'tối' as 'tôi' in every take; the file's last syllable lifts (+4.2 st).",
+      "engine": "vieneu3",
+      "author": "opus-5.5",
+      "owner": {
+        "grade": "",
+        "note": ""
+      }
+    },
     {
       "file": "samples/vieneu3-hai-dang--recipe-best3--opus-5.5.mp3",
       "engine": "vieneu3",
