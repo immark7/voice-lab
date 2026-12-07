@@ -722,6 +722,18 @@ voiceLab.addCase({
   ],
   "tabs": [
     {
+      "title": "Top",
+      "files": [
+        "samples/vieneu3-grace--v3-falling-ends-best8--opus-5.5.mp3",
+        "samples/vieneu3-ref-clone--clone-v3--opus-5.5.mp3",
+        "samples/vieneu3-ref-clone2--clone-v2-44k-fullemb-win37--opus-5.5.mp3",
+        "samples/vieneu3-hai-dang--takes-pauses--fable-5.2.mp3",
+        "samples/vieneu3-hai-dang--v3-falling-ends-best8--opus-5.5.mp3",
+        "samples/vieneu3-tram-a--blend-haidang50-thaison50-v3--opus-5.5.mp3",
+        "samples/vieneu3-hai-dang--preset--opus-5.5.mp3"
+      ]
+    },
+    {
       "title": "VieNeu v3",
       "engines": [
         "vieneu3"

@@ -108,7 +108,7 @@ let refBtn = null;
 function tabs() { return [...(doc.tabs || []), { title: "All", engines: null }]; }
 function drawTabs() {
   els("tabs").innerHTML = tabs().map((t, i) => {
-    const n = doc.samples.filter(s => !t.engines || t.engines.includes(s.engine)).length;
+    const n = t.files ? t.files.length : doc.samples.filter(s => !t.engines || t.engines.includes(s.engine)).length;
     return `<button class="${i === tab ? "on" : ""}" data-i="${i}">${esc(t.title)} (${n})</button>`;
   }).join("");
   els("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = +b.dataset.i; drawTabs(); draw(); });
@@ -117,7 +117,9 @@ function draw() {
   const m = mine(), r = doc.reference || {}, who = els("author").value, tb = tabs()[tab];
   // Within a tab, one block per voice: its preset, then our variants of it in the order they were made. Voices we
   // tuned (more samples) come first, so a preset sits right above the edits made from it.
-  const picked = doc.samples.filter(s => (!who || s.author === who) && (!tb.engines || tb.engines.includes(s.engine)));
+  // A ranked tab ({ title, files }) shows just those samples, best first, numbered; other tabs filter by engine.
+  const ranked = tb.files ? tb.files.map(f => doc.samples.find(s => s.file === f)).filter(Boolean) : null;
+  const picked = (ranked || doc.samples).filter(s => (!who || s.author === who) && (!tb.engines || tb.engines.includes(s.engine)));
   const voiceKey = s => `${s.engine}|${s.voice}`, count = {}, first = {};
   picked.forEach((s, i) => { const k = voiceKey(s); count[k] = (count[k] || 0) + 1; first[k] ??= i; });
   let rows = picked.map((s, i) => [s, i]).sort(([a, i], [b, j]) => {
@@ -125,6 +127,7 @@ function draw() {
     if (ka !== kb) return (count[kb] - count[ka]) || (first[ka] - first[kb]);
     return (a.approach !== "preset") - (b.approach !== "preset") || i - j;
   }).map(x => x[0]);
+  if (ranked) rows = picked;
   if (sortKey) rows = [...rows].sort((a, b) => sortDir * ((a.metrics[sortKey] ?? 0) - (b.metrics[sortKey] ?? 0)));
   const t = els("t");
   t.innerHTML = `<tr><th></th><th>Sample</th><th>Progress</th>${COLS.map(([k,l]) => `<th data-k="${k}">${l}${sortKey===k ? (sortDir>0?" ▲":" ▼") : ""}</th>`).join("")}<th>Earlier note</th><th>Opus grade</th><th>Your grade</th><th>Your note</th></tr>`;
@@ -132,7 +135,7 @@ function draw() {
   for (const s of rows) {
     const g = m[s.file] || {}, tr = document.createElement("tr");
     tr.innerHTML = `<td><button class="play">▶</button></td>
-      <td><div class="name">${esc(s.engine)} · ${esc(s.voice)}</div><div><span class="tag">${esc(s.approach)}</span><span class="tag">${esc(s.author)}</span></div><div class="desc">${esc(s.description)}${s.notes ? " " + esc(s.notes) : ""}</div></td>
+      <td><div class="name">${ranked ? `#${ranked.indexOf(s) + 1} ` : ""}${esc(s.engine)} · ${esc(s.voice)}</div><div><span class="tag">${esc(s.approach)}</span><span class="tag">${esc(s.author)}</span></div><div class="desc">${esc(s.description)}${s.notes ? " " + esc(s.notes) : ""}</div></td>
       <td><div class="bar"><i></i></div></td>
       ${COLS.map(([k]) => { const v = s.metrics?.[k]; return `<td class="n${r[k] != null && v != null && Math.abs(v - r[k]) <= TOL[k] ? " near" : ""}">${v ?? "—"}</td>`; }).join("")}
       <td>${esc(s.owner?.note)}</td><td><b>${esc(s.opus_grade)}</b></td>
