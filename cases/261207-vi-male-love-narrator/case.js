@@ -1,4 +1,5 @@
-{
+// Case data for review.html (a script, not JSON, so the page works opened as a file)
+voiceLab.addCase({
   "case": "261207-vi-male-love-narrator",
   "title": "Vietnamese male narrator for love & family letters",
   "text": "Every sample reads the same five sentences (141 syllables), taken from the reference video's opening. The text is not in this repo.",
@@ -577,4 +578,4 @@
       "notes": ""
     }
   ]
-}
+});

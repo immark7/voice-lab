@@ -51,15 +51,23 @@ const TOL = { pitch_hz: 10, range_st: 0.5, motion: 0.2, contrast_db: 1 };
 const COLS = [["pitch_hz","Pitch Hz"],["range_st","Range st"],["motion","Motion"],["contrast_db","Contrast dB"]];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
 
+// Data comes in as <script> files, so the page works opened straight from disk (file://), with no server.
+const voiceLab = window.voiceLab = { cases: [], loaded: {}, addCase(d) { this.loaded[d.case] = d; } };
+const loadScript = src => new Promise((ok, fail) => {
+  const s = document.createElement("script"); s.src = src; s.onload = ok;
+  s.onerror = () => fail(new Error(`cannot load ${src}`)); document.head.appendChild(s);
+});
 async function loadCases() {
-  const cases = await (await fetch("cases/index.json")).json();
+  await loadScript("cases/index.js");
+  const cases = voiceLab.cases;
   els("case").innerHTML = cases.map(c => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
   els("case").onchange = () => loadCase(els("case").value);
   await loadCase(new URLSearchParams(location.search).get("case") || cases[0].id);
 }
 async function loadCase(id) {
   caseId = id; els("case").value = id; audio.pause(); current = null;
-  doc = await (await fetch(`cases/${id}/samples.json`)).json();
+  if (!voiceLab.loaded[id]) await loadScript(`cases/${id}/case.js`);
+  doc = voiceLab.loaded[id];
   const authors = [...new Set(doc.samples.map(s => s.author))];
   els("author").innerHTML = `<option value="">all</option>` + authors.map(a => `<option>${esc(a)}</option>`).join("");
   els("author").onchange = draw;

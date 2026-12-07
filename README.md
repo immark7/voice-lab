@@ -5,22 +5,16 @@ sounds, and how it was graded. Audio and notes only; the code that made each sam
 
 ## Listen
 
-Open `review.html` through any static server (the page loads each case's `samples.json`):
-
-```bash
-python3 -m http.server 8766 --bind 127.0.0.1
-```
-
-then http://127.0.0.1:8766/review.html. Pick a case, press ▶, grade, and press **Copy my review** to share the
-grades. Grades are kept in the browser until they are written into the case's `samples.json`.
+Open `review.html` in a browser (double-click it; no server needed). Pick a case, press ▶, grade, and press **Copy my review** to share the
+grades. Grades are kept in the browser until they are written into the case's `case.js` (JSON wrapped in `voiceLab.addCase(...)`, so the page works from disk).
 
 ## Layout
 
 ```
-cases/index.json                      # the list of cases the page shows
+cases/index.js                        # the list of cases the page shows
 cases/<yymmdd>-<slug>/
   README.md                           # the goal, the reference in words, what was learned
-  samples.json                        # one entry per sample: engine, voice, approach, author, description, metrics, grades
+  case.js                             # one entry per sample: engine, voice, approach, author, description, metrics, grades
   samples/<engine>-<voice>--<approach>--<author>.mp3
 ```
 
@@ -33,5 +27,5 @@ cases/<yymmdd>-<slug>/
 
 ## Adding a case
 
-Make `cases/<yymmdd>-<slug>/` with the files above and add it to `cases/index.json`. Name each audio file by engine,
+Make `cases/<yymmdd>-<slug>/` with the files above and add it to `cases/index.js`. Name each audio file by engine,
 voice, approach and author; never add audio of a real person or of someone else's content.
