@@ -58,7 +58,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&l
 // Data comes in as <script> files, so the page works opened straight from disk (file://), with no server.
 const voiceLab = window.voiceLab = { cases: [], loaded: {}, addCase(d) { this.loaded[d.case] = d; } };
 const loadScript = src => new Promise((ok, fail) => {
-  const s = document.createElement("script"); s.src = src; s.onload = ok;
+  const s = document.createElement("script"); s.src = `${src}?v=${Date.now()}`; /* never a stale cached case */ s.onload = ok;
   s.onerror = () => fail(new Error(`cannot load ${src}`)); document.head.appendChild(s);
 });
 async function loadCases() {
@@ -98,9 +98,16 @@ function drawTabs() {
 }
 function draw() {
   const m = mine(), r = doc.reference || {}, who = els("author").value, tb = tabs()[tab];
-  // Within a tab: the engine's own presets first, then our variants, each in the order they were made.
-  let rows = doc.samples.filter(s => (!who || s.author === who) && (!tb.engines || tb.engines.includes(s.engine)))
-    .map((s, i) => [s, i]).sort((a, b) => (a[0].approach !== "preset") - (b[0].approach !== "preset") || a[1] - b[1]).map(x => x[0]);
+  // Within a tab, one block per voice: its preset, then our variants of it in the order they were made. Voices we
+  // tuned (more samples) come first, so a preset sits right above the edits made from it.
+  const picked = doc.samples.filter(s => (!who || s.author === who) && (!tb.engines || tb.engines.includes(s.engine)));
+  const voiceKey = s => `${s.engine}|${s.voice}`, count = {}, first = {};
+  picked.forEach((s, i) => { const k = voiceKey(s); count[k] = (count[k] || 0) + 1; first[k] ??= i; });
+  let rows = picked.map((s, i) => [s, i]).sort(([a, i], [b, j]) => {
+    const ka = voiceKey(a), kb = voiceKey(b);
+    if (ka !== kb) return (count[kb] - count[ka]) || (first[ka] - first[kb]);
+    return (a.approach !== "preset") - (b.approach !== "preset") || i - j;
+  }).map(x => x[0]);
   if (sortKey) rows = [...rows].sort((a, b) => sortDir * ((a.metrics[sortKey] ?? 0) - (b.metrics[sortKey] ?? 0)));
   if (refOk) rows = [{ file: doc.reference_audio, ref: true, engine: "Reference", voice: "voice only (local copy, not in the repo)", approach: "reference", author: "", description: "Music removed. For comparison only.", metrics: r, owner: {} }, ...rows];
   const t = els("t");
