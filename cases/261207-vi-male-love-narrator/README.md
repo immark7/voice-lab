@@ -3,7 +3,8 @@
 **Goal:** a free or cheap male Vietnamese voice that reads short love-and-family letters warmly, slowly enough to
 feel confiding, and that works for every future letter, not one script.
 
-**Reference:** a popular Vietnamese podcast-style TikTok voice (male, mid-low, brisk and flowing, short breaths).
+**Reference:** a popular Vietnamese podcast-style TikTok voice (male, mid-low, brisk and flowing, short breaths):
+https://www.tiktok.com/@thanhkhonganthitcho/video/7707311903386668306 .
 Its audio and transcript are someone else's content and are not in this repo; only its measurements are:
 pitch 149 Hz, range 11.8 st, motion 2.63, contrast 17.0 dB, about 4.5 syllables a second.
 

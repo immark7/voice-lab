@@ -4,6 +4,8 @@ voiceLab.addCase({
   "title": "Vietnamese male narrator for love & family letters",
   "text": "Every sample reads the same five sentences (141 syllables), taken from the reference video's opening. The text is not in this repo.",
   "reference": {
+    "label": "@thanhkhonganthitcho on TikTok (male, mid-low, brisk and flowing)",
+    "url": "https://www.tiktok.com/@thanhkhonganthitcho/video/7707311903386668306",
     "pitch_hz": 149,
     "range_st": 11.8,
     "motion": 2.63,
