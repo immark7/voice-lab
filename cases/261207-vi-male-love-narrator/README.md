@@ -7,8 +7,8 @@ feel confiding, and that works for every future letter, not one script.
 Its audio and words are someone else's content and are not in this repo; only its measurements are:
 pitch 149 Hz, range 11.8 st, motion 2.63, contrast 17.0 dB, about 4.5 syllables a second.
 
-**Text:** every sample reads the reference's first five sentences (141 syllables). Before this repo is made public,
-the best samples must be voiced again on a text of our own and the reference-text samples removed.
+**Text:** every sample reads the reference's first five sentences (141 syllables). Open item: voice the best samples
+again on a text of our own and retire the ones that read the reference's words.
 
 ## What was tried (2026-12-07)
 

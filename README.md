@@ -5,7 +5,7 @@ sounds, and how it was graded. Audio and notes only; the code that made each sam
 
 ## Listen
 
-Open `review.html` in a browser (double-click it; no server needed). Pick a case, press ▶, grade, and press **Copy my review** to share the
+Online: https://immark7.github.io/voice-lab/ . Offline: open `review.html` in a browser (double-click it; no server needed). Pick a case, press ▶, grade, and press **Copy my review** to share the
 grades. Grades are kept in the browser until they are written into the case's `case.js` (JSON wrapped in `voiceLab.addCase(...)`, so the page works from disk).
 
 ## Layout
