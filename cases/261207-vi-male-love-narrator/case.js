@@ -20,6 +20,42 @@ voiceLab.addCase({
   },
   "samples": [
     {
+      "file": "samples/vieneu3-hai-dang--atake-recipe--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "hai-dang",
+      "approach": "atake-recipe",
+      "author": "opus-5.5",
+      "description": "VieNeu preset Hải Đăng. Voiced by atake's production recipe (services/vieneu/recipe.py: 5-8 takes per breath group, liveliest with a falling end, Whisper check), then +16% tempo as the love channel plays it, loudness matched.",
+      "metrics": {
+        "pitch_hz": 158,
+        "range_st": 12.1
+      },
+      "opus_grade": "",
+      "owner": {
+        "grade": "picked",
+        "note": "Chosen over love-host for the love channel on 2026-12-10."
+      },
+      "notes": "Motion and contrast left out: measured with a different script, not comparable to the other samples."
+    },
+    {
+      "file": "samples/vieneu3-love-host--atake-recipe--opus-5.5.mp3",
+      "engine": "vieneu3",
+      "voice": "love-host",
+      "approach": "atake-recipe",
+      "author": "opus-5.5",
+      "description": "The ref-clone v1 pack (atake's love-host) under the same recipe and tempo, as the A/B partner.",
+      "metrics": {
+        "pitch_hz": 158,
+        "range_st": 12.9
+      },
+      "opus_grade": "",
+      "owner": {
+        "grade": "",
+        "note": "Lost to hai-dang on 2026-12-10."
+      },
+      "notes": "Motion and contrast left out: measured with a different script, not comparable to the other samples."
+    },
+    {
       "file": "samples/edge-namminh--preset--opus-5.5.mp3",
       "engine": "edge",
       "voice": "namminh",
@@ -724,6 +760,8 @@ voiceLab.addCase({
     {
       "title": "Top",
       "files": [
+        "samples/vieneu3-hai-dang--atake-recipe--opus-5.5.mp3",
+        "samples/vieneu3-love-host--atake-recipe--opus-5.5.mp3",
         "samples/vieneu3-grace--v3-falling-ends-best8--opus-5.5.mp3",
         "samples/vieneu3-ref-clone--clone-v3--opus-5.5.mp3",
         "samples/vieneu3-ref-clone2--clone-v2-44k-fullemb-win37--opus-5.5.mp3",

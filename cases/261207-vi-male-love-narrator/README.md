@@ -35,6 +35,10 @@ again on a text of our own and retire the ones that read the reference's words.
 The owner picked `vieneu3 · ref-clone` (clone v1) for the love channel on 2026-12-07; atake reads with it as voice
 pack `love-host`, with Grace frozen as the alternative.
 
+On 2026-12-10 the owner switched to `vieneu3 · hai-dang` after hearing it beside `love-host`, both voiced by atake's
+production recipe at the channel's tempo (`*--atake-recipe--opus-5.5`). atake reads with voice pack `hai-dang`;
+`love-host` and Grace stay as alternatives.
+
 ## Licences
 
 VietTTS weights are CC BY-NC (no commercial use). VieNeu v3 Turbo is Apache-2.0, commercial use of weights and generated audio allowed (its model card's FAQ).
