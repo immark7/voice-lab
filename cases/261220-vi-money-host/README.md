@@ -1,8 +1,7 @@
 # Vietnamese host voice for Ủa Sao? (Mập, money explainers)
 
 **Goal:** a free Vietnamese voice for Mập, the money channel's host: a curious, quick-witted young friend who asks
-"Ủa sao…?" and answers with a number. It replaces ZeroTTS `tiendat`, whose flat, machine-like delivery is the
-strongest "AI slop" marker in short video.
+"Ủa sao…?" and answers with a number. The test asked whether a VieNeu preset should replace ZeroTTS `tiendat`.
 
 **Text:** our own seven lines (82 syllables), written in Mập's voice for this test, never a real script:
 
@@ -25,7 +24,8 @@ are left out.
 
 ## Outcome
 
-Open: the owner picks. The pick is registered as the money channel's voice in atake; the other packs are deleted.
+The owner kept ZeroTTS `tiendat` at +15% on 2026-12-20 after hearing all six VieNeu presets beside it. atake's money
+channel is unchanged; no VieNeu pack was registered for it.
 
 ## Licences
 

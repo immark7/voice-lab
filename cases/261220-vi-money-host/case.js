@@ -131,8 +131,8 @@ voiceLab.addCase({
       },
       "opus_grade": "",
       "owner": {
-        "grade": "",
-        "note": ""
+        "grade": "picked",
+        "note": "Kept as the money channel's voice on 2026-12-20 after hearing the six VieNeu presets."
       }
     }
   ],
